@@ -56,3 +56,51 @@ class LinkedList:
             curr.n += 1
         else:
             return "ITEM NOT FOUND"
+        
+    
+
+    def clear(self):
+        self.head=None
+        self.n = 0
+    
+    def delete_head(self):
+        if self.head==None:
+            return "Empty Linkedlist"
+        self.head=self.head.next
+        self.n -= 1
+    
+
+    def pop(self):
+        curr=self.head
+        if curr.next==None:
+            self.head=None
+        while curr.next.next!=None:
+            curr=curr.next
+        
+        curr.next=None
+        self.n -= 1
+
+    
+
+    def delete_value(self,value):
+        curr=self.head
+        while curr.next!=None:
+            if curr.next.data==value:
+                break
+            curr=curr.next
+        if curr.next==None:
+            return "Item Not Found !!"
+        else:
+            curr.next=curr.next.next
+            self.n -= 1
+
+
+    def search(self,value):
+        curr=self.head
+        pos=0
+        while curr!=None:
+            if curr.data==value:
+                return pos
+            curr=curr.next
+            pos += 1
+        return "ITEM NOT FOUND"
