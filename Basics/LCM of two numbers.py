@@ -1,0 +1,9 @@
+def lcm_loop(x, y):
+  greater = max(x, y)
+  while True:
+    if greater % x == 0 and greater % y == 0:
+      return greater
+    greater += 1
+
+
+print(lcm_loop(12, 15))  # 60
