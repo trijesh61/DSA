@@ -7,7 +7,7 @@ class Node:
 
 # Creating actual LinkedList
 class LinkedList:
-    def __init__(slef):
+    def __init__(self):
         self.head=None
         self.n=0
     def __len__(self):
